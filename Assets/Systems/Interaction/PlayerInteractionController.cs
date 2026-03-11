@@ -7,7 +7,39 @@ public class PlayerInteractionController : MonoBehaviour
 
     [SerializeField] GameObject debugCurrentInteractable;
 
+    [SerializeField] float rainbowSpeed;
+
+    private float hue;
+    private float sat;
+    private float bri;
+    private SpriteRenderer meshRenderer;
+    
+
+    private UIManager uiManager;
+
     IInteractable targetInteractable;
+
+    private void Awake()
+    {
+        uiManager = ServiceHub.Instance.UIManager;
+        meshRenderer = GetComponentInChildren<SpriteRenderer>();
+    }
+
+    void Update()
+    {
+        if (uiManager.isRainbow)
+        {
+            Color.RGBToHSV(meshRenderer.material.color, out hue, out sat, out bri);
+            hue += rainbowSpeed / 10000;
+            if (hue >= 1)
+            {
+                hue = 0;
+            }
+            sat = 1;
+            bri = 1;
+            meshRenderer.material.color = Color.HSVToRGB(hue, sat, bri);
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -15,6 +47,7 @@ public class PlayerInteractionController : MonoBehaviour
         {
             targetInteractable = foundInteractable;
             debugCurrentInteractable = other.gameObject;
+            targetInteractable.Focused();
         }
     }
 
@@ -22,6 +55,7 @@ public class PlayerInteractionController : MonoBehaviour
     {
         if (other.TryGetComponent(out IInteractable foundInteractable))
         {
+            targetInteractable.UnFocused();
             targetInteractable = null;
             debugCurrentInteractable = null;
         }

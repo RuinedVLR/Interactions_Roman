@@ -70,7 +70,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 1
+  m_Radius: 0.57
 --- !u!212 &9027758302320703231
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -139,6 +139,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isDebugEnabled: 1
+  uiManager: {fileID: 0}
+  prompt: 
+  autoPickUp: 1
+  rainbowEffect: 0
 --- !u!1 &8987200160415481035
 GameObject:
   m_ObjectHideFlags: 0
